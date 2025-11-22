@@ -6,28 +6,54 @@ import { clamp, round, adjust } from '../lib/math.js';
 import './HoloCard.css';
 
 /**
+ * Helper function to convert string URLs to img elements for backward compatibility
+ * @param {string|React.ReactNode} content - String URL or React node
+ * @param {string} alt - Alt text for image
+ * @returns {React.ReactNode} - React node (img element if string, otherwise as-is)
+ */
+const normalizeContent = (content, alt = '') => {
+  if (!content) return null;
+  if (typeof content === 'string') {
+    return (
+      <img
+        src={content}
+        alt={alt}
+        loading="lazy"
+        width="660"
+        height="921"
+      />
+    );
+  }
+  return content;
+};
+
+/**
  * HoloCard - A holographic card component with 3D effects
  *
  * @param {string} id - Unique identifier for the card
  * @param {string} name - Name of the card (for accessibility)
- * @param {string} image - URL or path to the front image
- * @param {string} backImage - URL or path to the back image
+ * @param {string|React.ReactNode} image - React node for the front content (can be any HTML element) or image URL string (for backward compatibility)
+ * @param {string|React.ReactNode} backImage - React node for the back content (can be any HTML element) or image URL string (for backward compatibility)
  * @param {string} effect - The holographic effect type (e.g., 'holo', 'cosmos', 'rainbow', etc.)
- * @param {string} foilMask - Optional foil mask image URL
+ * @param {string} foil - Optional foil image URL
+ * @param {string} mask - Optional mask image URL
  * @param {boolean} showcase - Whether to auto-animate on load
  * @param {object} customStyles - Additional inline styles
  * @param {string} className - Additional CSS classes
+ * @param {string|function} onClickAction - Action to perform on click: 'popover' (default), 'flip', 'popover-flip', or a custom function
  */
 export default function HoloCard({
   id = "",
   name = "",
-  image = "",
-  backImage = "",
+  image = null,
+  backImage = null,
   effect = "holo",
-  foilMask = "",
+  foil = "",
+  mask = "",
   showcase = false,
   customStyles = {},
-  className = ""
+  className = "",
+  onClickAction = "popover"
 }) {
   const { activeCard, setActiveCard } = useActiveCard();
   const { orientation, resetBaseOrientation } = useOrientation();
@@ -45,6 +71,7 @@ export default function HoloCard({
   const [isVisible, setIsVisible] = useState(document.visibilityState === "visible");
   const [showcaseRunning, setShowcaseRunning] = useState(showcase);
   const [foilStyles, setFoilStyles] = useState("");
+  const [isFlipped, setIsFlipped] = useState(false);
 
   const randomSeed = useMemo(() => ({
     x: Math.random(),
@@ -56,8 +83,12 @@ export default function HoloCard({
     y: Math.floor(randomSeed.y * 1280)
   }), [randomSeed]);
 
-  const [frontImg, setFrontImg] = useState("");
-  const defaultBackImg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 921'%3E%3Crect fill='%23ddd' width='660' height='921'/%3E%3C/svg%3E";
+  const defaultBackImg = (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 921">
+      <title>Card back</title>
+      <rect fill="#ddd" width="660" height="921" />
+    </svg>
+  );
 
   // Spring configuration
   const springInteractSettings = { stiffness: 100, damping: 10, mass: 1 };
@@ -76,6 +107,7 @@ export default function HoloCard({
   const translateX = useMotionValue(0);
   const translateY = useMotionValue(0);
   const scale = useMotionValue(1);
+  const flipRotateY = useMotionValue(0);
 
   // Springs
   const springRotateX = useSpring(rotateX, springInteractSettings);
@@ -90,28 +122,10 @@ export default function HoloCard({
   const springTranslateX = useSpring(translateX, springPopoverSettings);
   const springTranslateY = useSpring(translateY, springPopoverSettings);
   const springScale = useSpring(scale, springPopoverSettings);
+  const springFlipRotateY = useSpring(flipRotateY, springPopoverSettings);
 
   // Build dynamic styles
   const [dynamicStyles, setDynamicStyles] = useState({});
-
-  useEffect(() => {
-    const unsubscribers = [
-      springRotateX.on('change', updateStyles),
-      springRotateY.on('change', updateStyles),
-      springGlareX.on('change', updateStyles),
-      springGlareY.on('change', updateStyles),
-      springGlareO.on('change', updateStyles),
-      springBackgroundX.on('change', updateStyles),
-      springBackgroundY.on('change', updateStyles),
-      springRotateDeltaX.on('change', updateStyles),
-      springRotateDeltaY.on('change', updateStyles),
-      springTranslateX.on('change', updateStyles),
-      springTranslateY.on('change', updateStyles),
-      springScale.on('change', updateStyles)
-    ];
-
-    return () => unsubscribers.forEach(unsub => unsub());
-  }, []);
 
   const updateStyles = useCallback(() => {
     const gx = springGlareX.get();
@@ -131,6 +145,7 @@ export default function HoloCard({
       '--card-opacity': springGlareO.get(),
       '--rotate-x': `${springRotateX.get() + springRotateDeltaX.get()}deg`,
       '--rotate-y': `${springRotateY.get() + springRotateDeltaY.get()}deg`,
+      '--flip-rotate-y': `${springFlipRotateY.get()}deg`,
       '--background-x': `${springBackgroundX.get()}%`,
       '--background-y': `${springBackgroundY.get()}%`,
       '--card-scale': springScale.get(),
@@ -139,7 +154,30 @@ export default function HoloCard({
     });
   }, [springRotateX, springRotateY, springGlareX, springGlareY, springGlareO,
       springBackgroundX, springBackgroundY, springRotateDeltaX, springRotateDeltaY,
-      springTranslateX, springTranslateY, springScale]);
+      springTranslateX, springTranslateY, springScale, springFlipRotateY]);
+
+  useEffect(() => {
+    // Initial styles update
+    updateStyles();
+
+    const unsubscribers = [
+      springRotateX.on('change', updateStyles),
+      springRotateY.on('change', updateStyles),
+      springGlareX.on('change', updateStyles),
+      springGlareY.on('change', updateStyles),
+      springGlareO.on('change', updateStyles),
+      springBackgroundX.on('change', updateStyles),
+      springBackgroundY.on('change', updateStyles),
+      springRotateDeltaX.on('change', updateStyles),
+      springRotateDeltaY.on('change', updateStyles),
+      springTranslateX.on('change', updateStyles),
+      springTranslateY.on('change', updateStyles),
+      springScale.on('change', updateStyles),
+      springFlipRotateY.on('change', updateStyles)
+    ];
+
+    return () => unsubscribers.forEach(unsub => unsub());
+  }, [updateStyles]);
 
   const staticStyles = useMemo(() => ({
     '--seedx': randomSeed.x,
@@ -236,19 +274,75 @@ export default function HoloCard({
     }, delay);
   }, [springRotateX, springRotateY, springGlareX, springGlareY, springGlareO, springBackgroundX, springBackgroundY]);
 
-  const activate = useCallback((e) => {
+  const flip = useCallback(() => {
+    const flipConfig = { stiffness: 50, damping: 18, mass: 1 };
+    const newFlipState = !isFlipped;
+    setIsFlipped(newFlipState);
+    springFlipRotateY.set(newFlipState ? 180 : 0, flipConfig);
+  }, [isFlipped, springFlipRotateY]);
+
+  const flipAndPopover = useCallback(() => {
+    const flipConfig = { stiffness: 50, damping: 18, mass: 1 };
+    const newFlipState = !isFlipped;
+    setIsFlipped(newFlipState);
+    springFlipRotateY.set(newFlipState ? 180 : 0, flipConfig);
+
     if (activeCard && activeCard === thisCardRef.current) {
       setActiveCard(undefined);
     } else {
       setActiveCard(thisCardRef.current);
       resetBaseOrientation();
     }
-  }, [activeCard, setActiveCard, resetBaseOrientation]);
+  }, [isFlipped, springFlipRotateY, activeCard, setActiveCard, resetBaseOrientation]);
+
+  const activate = useCallback((e) => {
+    // Handle custom function
+    if (typeof onClickAction === 'function') {
+      onClickAction(e, {
+        flip,
+        setActiveCard: (card) => {
+          if (card) {
+            setActiveCard(thisCardRef.current);
+            resetBaseOrientation();
+          } else {
+            setActiveCard(undefined);
+          }
+        },
+        flipAndPopover
+      });
+      return;
+    }
+
+    // Handle string actions
+    switch (onClickAction) {
+      case 'flip':
+        flip();
+        break;
+      case 'popover-flip':
+        flipAndPopover();
+        break;
+      case 'popover':
+      default:
+        if (activeCard && activeCard === thisCardRef.current) {
+          setActiveCard(undefined);
+        } else {
+          setActiveCard(thisCardRef.current);
+          resetBaseOrientation();
+        }
+        break;
+    }
+  }, [onClickAction, activeCard, setActiveCard, resetBaseOrientation, flip, flipAndPopover]);
 
   const deactivate = useCallback((e) => {
     interactEnd();
     setActiveCard(undefined);
-  }, [interactEnd, setActiveCard]);
+    // Restore flip state when deactivating (clicking outside popover)
+    if (isFlipped) {
+      const popoverConfig = { stiffness: 50, damping: 18, mass: 1 };
+      setIsFlipped(false);
+      springFlipRotateY.set(0, popoverConfig);
+    }
+  }, [interactEnd, setActiveCard, isFlipped, springFlipRotateY]);
 
   const setCenter = useCallback(() => {
     const rect = thisCardRef.current.getBoundingClientRect();
@@ -304,8 +398,13 @@ export default function HoloCard({
     springTranslateY.set(0, popoverConfig);
     springRotateDeltaX.set(0, popoverConfig);
     springRotateDeltaY.set(0, popoverConfig);
+    // Restore flip state when retreating
+    if (isFlipped) {
+      setIsFlipped(false);
+      springFlipRotateY.set(0, popoverConfig);
+    }
     interactEnd(null, 100);
-  }, [springScale, springTranslateX, springTranslateY, springRotateDeltaX, springRotateDeltaY, interactEnd]);
+  }, [springScale, springTranslateX, springTranslateY, springRotateDeltaX, springRotateDeltaY, springFlipRotateY, isFlipped, interactEnd]);
 
   const reset = useCallback(() => {
     interactEnd(null, 0);
@@ -348,12 +447,13 @@ export default function HoloCard({
     );
   }, [updateSprings]);
 
-  const imageLoader = useCallback((e) => {
+  // Handle loading state and foil styles
+  useEffect(() => {
     setLoading(false);
-    if (foilMask) {
-      setFoilStyles(`--mask: url(${foilMask});`);
+    if (mask || foil) {
+      setFoilStyles(`--mask: url(${mask}); --foil: url(${foil});`);
     }
-  }, [foilMask]);
+  }, [mask, foil]);
 
   // Effect: active card state
   useEffect(() => {
@@ -386,10 +486,8 @@ export default function HoloCard({
     return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, [endShowcase, reset]);
 
-  // Effect: mount - load image and showcase
+  // Effect: mount - showcase
   useEffect(() => {
-    setFrontImg(image);
-
     if (showcase && isVisible) {
       let r = 0;
 
@@ -427,10 +525,25 @@ export default function HoloCard({
       clearTimeout(showcaseTimerEndRef.current);
       clearInterval(showcaseIntervalRef.current);
     };
-  }, [springRotateX, springRotateY, springGlareX, springGlareY, springGlareO, springBackgroundX, springBackgroundY, showcase, isVisible, interactEnd, image]);
+  }, [springRotateX, springRotateY, springGlareX, springGlareY, springGlareO, springBackgroundX, springBackgroundY, showcase, isVisible, interactEnd]);
+
+  const getAriaLabel = useCallback(() => {
+    if (typeof onClickAction === 'function') {
+      return `Interact with holographic card: ${name}`;
+    }
+    switch (onClickAction) {
+      case 'flip':
+        return `Flip holographic card: ${name}`;
+      case 'popover-flip':
+        return `Expand and flip holographic card: ${name}`;
+      case 'popover':
+      default:
+        return `Expand holographic card: ${name}`;
+    }
+  }, [onClickAction, name]);
 
   const allStyles = { ...staticStyles, ...dynamicStyles, ...customStyles };
-  const cardClasses = `react-holo ${effect} interactive ${active ? 'active' : ''} ${interacting ? 'interacting' : ''} ${loading ? 'loading' : ''} ${foilMask ? 'masked' : ''} ${className}`.trim();
+  const cardClasses = `react-holo ${effect} interactive ${active ? 'active' : ''} ${interacting ? 'interacting' : ''} ${loading ? 'loading' : ''} ${mask ? 'masked' : ''} ${isFlipped ? 'flipped' : ''} ${className}`.trim();
 
   return (
     <>
@@ -444,31 +557,20 @@ export default function HoloCard({
       >
         <div className="react-holo__translater">
           <button
+            type="button"
             className="react-holo__rotator"
             onClick={activate}
             onPointerMove={interact}
             onMouseOut={interactEnd}
             onBlur={deactivate}
-            aria-label={`Expand holographic card: ${name}`}
+            aria-label={getAriaLabel()}
             tabIndex="0"
           >
-            <img
-              className="react-holo__back"
-              src={backImage || defaultBackImg}
-              alt="Card back"
-              loading="lazy"
-              width="660"
-              height="921"
-            />
+            <div className="react-holo__back">
+              {normalizeContent(backImage, 'Card back') || defaultBackImg}
+            </div>
             <div className="react-holo__front">
-              <img
-                src={frontImg}
-                alt={name || "Holographic card"}
-                onLoad={imageLoader}
-                loading="lazy"
-                width="660"
-                height="921"
-              />
+              {normalizeContent(image, name || 'Holographic card')}
               <div className="react-holo__shine"></div>
               <div className="react-holo__glare"></div>
             </div>

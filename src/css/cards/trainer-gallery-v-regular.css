@@ -1,0 +1,34 @@
+/*
+
+  TRAINER GALLERY (V)
+	some styles inherited from v-full-art.css
+
+*/
+
+
+
+
+/*
+
+  SHINE LAYERS
+
+*/
+
+
+
+
+
+
+
+/*
+
+  GLARE LAYERS
+
+*/
+
+
+.react-holo[data-effect="trainer-gallery-v"] .react-holo__glare {
+
+  opacity: calc(var(--card-opacity)*.4);
+
+}

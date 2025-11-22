@@ -10,7 +10,8 @@ export default function APIReference() {
 | \`image\` | \`string\` | \`""\` | URL or path to the front image |
 | \`backImage\` | \`string\` | \`""\` | URL or path to the back image |
 | \`effect\` | \`string\` | \`"holo"\` | The holographic effect type |
-| \`foilMask\` | \`string\` | \`""\` | Optional foil mask image URL |
+| \`foil\` | \`string\` | \`""\` | Optional foil image URL |
+| \`mask\` | \`string\` | \`""\` | Optional mask image URL |
 | \`showcase\` | \`boolean\` | \`false\` | Auto-animate on load |
 | \`customStyles\` | \`object\` | \`{}\` | Additional inline styles |
 | \`className\` | \`string\` | \`""\` | Additional CSS classes`;

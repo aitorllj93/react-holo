@@ -1,20 +1,5 @@
 .effect-demo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: start;
-  padding: 2rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  margin-bottom: 2rem;
-  transition: all 0.3s ease;
-}
-
-.effect-demo:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(107, 70, 193, 0.3);
-  transform: translateY(-2px);
+  cursor: pointer;
 }
 
 .effect-demo__card {
@@ -24,6 +9,15 @@
   min-height: 300px;
   position: sticky;
   top: 100px;
+  z-index: 1;
+}
+
+.effect-demo__card.has-active-card {
+  z-index: 9998 !important;
+}
+
+.effect-demo__card:not(.has-active-card) .react-holo {
+  z-index: 1 !important;
 }
 
 .effect-demo__card .react-holo {
@@ -75,4 +69,455 @@
     font-size: 1.5rem;
   }
 }
+
+/* Override styles for custom back content - must override .react-holo__rotator * styles */
+.effect-demo__card .react-holo__back .card-back-code {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: 1/1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  aspect-ratio: unset !important;
+  image-rendering: auto !important;
+  pointer-events: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:first-child {
+  flex-shrink: 0;
+  display: flex !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+  overflow: visible !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+/* Ensure the copy button doesn't expand and is visible */
+.effect-demo__card .react-holo__back .card-back-code > div:first-child button {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  max-width: fit-content !important;
+  min-width: auto !important;
+  width: auto !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  border-radius: 4px !important;
+  overflow: visible !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:first-child span {
+  flex-shrink: 0 !important;
+  display: inline !important;
+  grid-area: unset !important;
+  width: auto !important;
+  aspect-ratio: unset !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure SVG icons in button are visible */
+.effect-demo__card .react-holo__back .card-back-code > div:first-child button svg {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-thumb {
+  background: rgba(107, 70, 193, 0.5);
+  border-radius: 3px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 70, 193, 0.7);
+}
+
+/* Ensure SyntaxHighlighter content is visible and overrides grid styles */
+.effect-demo__card .react-holo__back .card-back-code > div:last-child > div {
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code code {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: Monaco, "Courier New", monospace !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code span {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+}
+
+/* Override any hiding styles from HoloCard */
+.effect-demo__card .react-holo__back .card-back-code * {
+  pointer-events: auto !important;
+}
+
+/* Override styles for custom front content - must override .react-holo__rotator * styles */
+.effect-demo__card .react-holo__front .card-front-content {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: 1/1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  aspect-ratio: var(--card-aspect) !important;
+  image-rendering: auto !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-image {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  object-fit: cover !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 1rem !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info h3 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  text-transform: capitalize !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info p {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+}
+
+/* Override styles for custom back content - must override .react-holo__rotator * styles */
+.effect-demo__card .react-holo__back .card-back-code {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: 1/1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  aspect-ratio: unset !important;
+  image-rendering: auto !important;
+  pointer-events: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:first-child {
+  flex-shrink: 0;
+  display: flex !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+  overflow: visible !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+/* Ensure the copy button doesn't expand and is visible */
+.effect-demo__card .react-holo__back .card-back-code > div:first-child button {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  max-width: fit-content !important;
+  min-width: auto !important;
+  width: auto !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  border-radius: 4px !important;
+  overflow: visible !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:first-child span {
+  flex-shrink: 0 !important;
+  display: inline !important;
+  grid-area: unset !important;
+  width: auto !important;
+  aspect-ratio: unset !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure SVG icons in button are visible */
+.effect-demo__card .react-holo__back .card-back-code > div:first-child button svg {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-thumb {
+  background: rgba(107, 70, 193, 0.5);
+  border-radius: 3px;
+}
+
+.effect-demo__card .react-holo__back .card-back-code > div:last-child::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 70, 193, 0.7);
+}
+
+/* Ensure SyntaxHighlighter content is visible and overrides grid styles */
+.effect-demo__card .react-holo__back .card-back-code > div:last-child > div {
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code code {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: Monaco, "Courier New", monospace !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  height: auto !important;
+}
+
+.effect-demo__card .react-holo__back .card-back-code span {
+  display: inline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+}
+
+/* Override any hiding styles from HoloCard */
+.effect-demo__card .react-holo__back .card-back-code * {
+  pointer-events: auto !important;
+}
+
+/* Override styles for custom front content - must override .react-holo__rotator * styles */
+.effect-demo__card .react-holo__front .card-front-content {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: 1/1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  aspect-ratio: var(--card-aspect) !important;
+  image-rendering: auto !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-image {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  object-fit: cover !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 1rem !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info h3 {
+  margin: 0 0 0.5rem 0 !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  text-transform: capitalize !important;
+  font-family: 'Space Grotesk', sans-serif !important;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+}
+
+.effect-demo__card .react-holo__front .card-front-content .card-front-info p {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.5 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  display: block !important;
+  grid-area: unset !important;
+  aspect-ratio: unset !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+}
+
 

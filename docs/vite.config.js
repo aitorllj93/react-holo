@@ -10,6 +10,12 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     base,
+    server: {
+      fs: {
+        // Allow serving files from the project root to access assets
+        allow: [resolve(__dirname, '..')]
+      }
+    },
     build: {
       outDir: 'dist',
       assetsDir: 'assets',

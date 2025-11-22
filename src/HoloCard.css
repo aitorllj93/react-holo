@@ -31,14 +31,15 @@
   --translate-y: 0px;
   --rotate-x: 0deg;
   --rotate-y: 0deg;
+  --flip-rotate-y: 0deg;
   --background-x: var(--pointer-x);
   --background-y: var(--pointer-y);
   --pointer-from-center: 0;
   --pointer-from-top: var(--pointer-from-center);
   --pointer-from-left: var(--pointer-from-center);
 
-  --grain: url("../assets/img/grain.webp");
-  --glitter: url("../assets/img/glitter.png");
+  --grain: url("./assets/img/grain.webp");
+  --glitter: url("./assets/img/glitter.png");
   --glittersize: 25%;
 
   --space: 5%;
@@ -130,9 +131,9 @@
 }
 
 .react-holo__rotator {
-  -webkit-transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+  -webkit-transform: rotateY(calc(var(--flip-rotate-y, 0deg) + var(--rotate-x))) rotateX(var(--rotate-y)) !important;
   -webkit-transform-style: preserve-3d;
-  transform: rotateY(var(--rotate-x)) rotateX(var(--rotate-y));
+  transform: rotateY(calc(var(--flip-rotate-y, 0deg) + var(--rotate-x))) rotateX(var(--rotate-y)) !important;
   pointer-events: auto;
 }
 
