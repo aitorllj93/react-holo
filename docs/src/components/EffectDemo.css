@@ -1,0 +1,78 @@
+.effect-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  transition: all 0.3s ease;
+}
+
+.effect-demo:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(107, 70, 193, 0.3);
+  transform: translateY(-2px);
+}
+
+.effect-demo__card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  position: sticky;
+  top: 100px;
+}
+
+.effect-demo__card .react-holo {
+  max-width: 280px;
+  width: 100%;
+}
+
+.effect-demo__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.effect-demo__title {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  text-transform: capitalize;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.effect-demo__description {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 968px) {
+  .effect-demo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .effect-demo__card {
+    position: static;
+    min-height: auto;
+  }
+
+  .effect-demo__card .react-holo {
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .effect-demo {
+    padding: 1.5rem;
+  }
+
+  .effect-demo__title {
+    font-size: 1.5rem;
+  }
+}
+

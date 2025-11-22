@@ -1,0 +1,57 @@
+{
+  "name": "react-holo",
+  "version": "1.0.0",
+  "description": "A React component library for creating realistic holographic card effects using CSS",
+  "type": "module",
+  "main": "./dist/react-holo.umd.js",
+  "module": "./dist/react-holo.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/react-holo.es.js",
+      "require": "./dist/react-holo.umd.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && npm run build:types",
+    "build:types": "tsc --emitDeclarationOnly --declaration --declarationDir dist",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "framer-motion": "^10.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.4",
+    "vite": "^4.5.0",
+    "typescript": "^5.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0"
+  },
+  "keywords": [
+    "react",
+    "holographic",
+    "card",
+    "effect",
+    "css",
+    "3d",
+    "animation",
+    "component"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aitorllamas/react-holo"
+  }
+}
+

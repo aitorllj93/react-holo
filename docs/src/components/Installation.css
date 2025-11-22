@@ -1,0 +1,47 @@
+.installation {
+  background: linear-gradient(180deg, transparent 0%, rgba(107, 70, 193, 0.05) 100%);
+}
+
+.section-intro {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  max-width: 700px;
+}
+
+.installation__methods {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.installation__method h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.installation__note {
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.installation__note h4 {
+  font-size: 1.125rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.installation__note p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .installation__methods {
+    gap: 1.5rem;
+  }
+}
+

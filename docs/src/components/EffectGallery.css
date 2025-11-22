@@ -1,0 +1,10 @@
+.effects {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+}
+
+.effects__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
